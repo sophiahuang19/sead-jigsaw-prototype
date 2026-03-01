@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEAD Academic Lab — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">SEAD <span>Academic Lab</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="home-group.html">Home Group</a></li>
+          <li><a href="expert-group.html">Expert Group</a></li>
+          <li><a href="credibility-checker.html">Credibility Checker</a></li>
+          <li><a href="reflection.html">Reflection</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Welcome to SEAD Academic Lab</h1>
+        <p>A supportive learning space for first-generation students. Use the jigsaw method with your peers and responsible AI tools to build confidence and belonging.</p>
+        <p class="text-muted" style="margin-bottom: 1rem;">Choose your interest track to find your home group. You can request an exchange to another track later if you’d like.</p>
+        <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+          <a href="home-group.html" class="btn btn-primary">Go to Home Group</a>
+          <a href="expert-group.html" class="btn btn-secondary">Expert Group Workspace</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-secondary);">
+      <div class="container">
+        <h2 class="section-title">Find your group</h2>
+        <p class="text-muted mb-2">Students are grouped by interest. Pick your track to join a home group. You can request an exchange to another track from your dashboard.</p>
+        <div class="interest-grid" id="interest-grid">
+          <a href="home-group.html?track=science" class="interest-card" data-track="science">
+            <span class="interest-icon" aria-hidden="true">🔬</span>
+            <strong>Science</strong>
+            <span class="text-muted" style="font-size: 0.875rem;">Biology, chemistry, physics, math, environmental science</span>
+          </a>
+          <a href="home-group.html?track=humanities" class="interest-card" data-track="humanities">
+            <span class="interest-icon" aria-hidden="true">📜</span>
+            <strong>Humanities</strong>
+            <span class="text-muted" style="font-size: 0.875rem;">History, literature, philosophy, languages, classics</span>
+          </a>
+          <a href="home-group.html?track=arts" class="interest-card" data-track="arts">
+            <span class="interest-icon" aria-hidden="true">🎨</span>
+            <strong>Arts</strong>
+            <span class="text-muted" style="font-size: 0.875rem;">Visual arts, music, theater, design, media</span>
+          </a>
+          <a href="home-group.html?track=social" class="interest-card" data-track="social">
+            <span class="interest-icon" aria-hidden="true">🌐</span>
+            <strong>Social Sciences</strong>
+            <span class="text-muted" style="font-size: 0.875rem;">Sociology, psychology, economics, political science</span>
+          </a>
+        </div>
+        <p class="text-muted" style="font-size: 0.9375rem; margin-top: 1rem;">Not sure? You can switch tracks later via <strong>Request exchange</strong> on your Home Group page.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3 class="card-title">1. Home Group</h3>
+            <p class="text-muted">Meet your small team, see who's covering which topic, and share summaries on your shared board.</p>
+            <a href="home-group.html" class="btn btn-ghost">View dashboard →</a>
+          </div>
+          <div class="card">
+            <h3 class="card-title">2. Expert Group</h3>
+            <p class="text-muted">Dig into your assigned reading with guiding questions and the AI clarification tool when you're stuck.</p>
+            <a href="expert-group.html" class="btn btn-ghost">Open workspace →</a>
+          </div>
+          <div class="card">
+            <h3 class="card-title">3. Teach & reflect</h3>
+            <p class="text-muted">Return to your home group to teach, use the Credibility Checker on sources, and complete your reflection survey.</p>
+            <a href="reflection.html" class="btn btn-ghost">Reflection →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-secondary);">
+      <div class="container">
+        <h2 class="section-title">Tools</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">AI Assistant</h3>
+            <p class="text-muted">Structured prompts and academic integrity reminders—use it from the Expert Group workspace.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Source Credibility Checker</h3>
+            <p class="text-muted">Evaluate sources before using them in your work. Quick checks and guidance.</p>
+            <a href="credibility-checker.html" class="btn btn-ghost mt-2">Open checker →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.querySelectorAll('.interest-card[data-track]').forEach(function(el) {
+      el.addEventListener('click', function(e) {
+        var t = this.getAttribute('data-track');
+        if (t) try { localStorage.setItem('sead_track', t); } catch (err) {}
+      });
+    });
+  </script>
+</body>
+</html>

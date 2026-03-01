@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert Group — SEAD Academic Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">SEAD <span>Academic Lab</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="home-group.html">Home Group</a></li>
+          <li><a href="expert-group.html">Expert Group</a></li>
+          <li><a href="credibility-checker.html">Credibility Checker</a></li>
+          <li><a href="reflection.html">Reflection</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Expert Group Workspace</h1>
+        <p class="text-muted mb-2">Your assigned segment: <strong>Key concepts</strong>. Read, answer the guiding questions, and use the AI clarification tool if you need help.</p>
+        <div class="reading-block">
+          <h4>Reading: Key concepts (excerpt)</h4>
+          <p>Academic success for first-generation students is often linked to sense of belonging and self-efficacy. Research suggests that structured peer learning—such as the jigsaw method—can strengthen both. In this model, each learner becomes responsible for one piece of content, then teaches peers, which reinforces understanding and builds confidence.</p>
+          <p>Key terms in this section include <em>belonging</em> (feeling accepted and valued in an academic setting), <em>self-efficacy</em> (belief in one's ability to succeed), and <em>distributed expertise</em> (knowledge spread across the group rather than held by one authority). Understanding these ideas will help you explain the "why" behind jigsaw learning to your home group.</p>
+        </div>
+        <div class="card mb-2">
+          <h2 class="card-title">Guiding questions</h2>
+          <ol style="margin: 0; padding-left: 1.25rem;">
+            <li style="margin-bottom: 0.5rem;">What is the difference between belonging and self-efficacy? Give a short example of each.</li>
+            <li style="margin-bottom: 0.5rem;">How does the jigsaw method support "distributed expertise"?</li>
+            <li>In one or two sentences, what is the main takeaway you will share with your home group?</li>
+          </ol>
+          <div class="form-group mt-2">
+            <label for="answers">Your notes / answers</label>
+            <textarea id="answers" rows="5" placeholder="Type your responses here…"></textarea>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Need clarification?</h2>
+          <p class="text-muted" style="margin-bottom: 1rem;">Use the AI Assistant to ask about confusing terms or ideas. It uses structured prompts and reminds you about academic integrity.</p>
+          <button type="button" class="btn btn-primary" id="open-ai-modal" aria-haspopup="dialog" aria-controls="ai-assistant-modal">Open AI Assistant</button>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <a href="home-group.html" class="btn btn-secondary">Back to Home Group</a>
+          <a href="credibility-checker.html" class="btn btn-ghost">Check a source</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="modal-overlay" id="ai-assistant-modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="ai-modal-title">AI Assistant</h3>
+        <button type="button" class="modal-close" id="close-ai-modal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-warning">
+          <strong>Academic integrity</strong> — Use AI to clarify ideas and terms, not to generate answers you submit as your own. Always cite sources and write in your own words.
+        </div>
+        <p class="text-muted" style="margin-bottom: 1rem;">Choose a prompt to get started, or type your own question below.</p>
+        <ul class="prompt-list" style="margin-bottom: 1rem;">
+          <li style="margin-bottom: 0.5rem;">
+            <button type="button" class="btn btn-secondary" style="width: 100%; justify-content: flex-start; text-align: left;" data-prompt="Explain the term 'belonging' in an academic context in 2–3 sentences.">Explain "belonging" in 2–3 sentences</button>
+          </li>
+          <li style="margin-bottom: 0.5rem;">
+            <button type="button" class="btn btn-secondary" style="width: 100%; justify-content: flex-start; text-align: left;" data-prompt="What is self-efficacy and how does it relate to first-generation students?">What is self-efficacy?</button>
+          </li>
+          <li style="margin-bottom: 0.5rem;">
+            <button type="button" class="btn btn-secondary" style="width: 100%; justify-content: flex-start; text-align: left;" data-prompt="Give a simple example of 'distributed expertise' in a jigsaw activity.">Example of distributed expertise</button>
+          </li>
+          <li>
+            <button type="button" class="btn btn-secondary" style="width: 100%; justify-content: flex-start; text-align: left;" data-prompt="Help me rephrase this in my own words: [paste your draft]">Help me rephrase in my own words</button>
+          </li>
+        </ul>
+        <div class="form-group">
+          <label for="ai-question">Your question</label>
+          <textarea id="ai-question" rows="3" placeholder="e.g., What does 'sense of belonging' mean in this reading?"></textarea>
+        </div>
+        <button type="button" class="btn btn-primary" id="send-ai-question">Ask AI</button>
+        <div id="ai-response" class="card mt-2" style="display: none;">
+          <h4 style="margin-top: 0;">Response</h4>
+          <p id="ai-response-text"></p>
+          <p class="text-muted" style="font-size: 0.8125rem; margin-bottom: 0;">This is a prototype. In the full app, an AI would reply here.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="close-ai-modal-footer">Close</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    (function() {
+      var overlay = document.getElementById('ai-assistant-modal');
+      var openBtn = document.getElementById('open-ai-modal');
+      var closeBtn = document.getElementById('close-ai-modal');
+      var closeFooter = document.getElementById('close-ai-modal-footer');
+      var sendBtn = document.getElementById('send-ai-question');
+      var questionInput = document.getElementById('ai-question');
+      var responseBox = document.getElementById('ai-response');
+      var responseText = document.getElementById('ai-response-text');
+      function openModal() { overlay.classList.add('is-open'); overlay.setAttribute('aria-hidden', 'false'); questionInput.focus(); }
+      function closeModal() { overlay.classList.remove('is-open'); overlay.setAttribute('aria-hidden', 'true'); }
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      closeFooter.addEventListener('click', closeModal);
+      overlay.addEventListener('click', function(e) { if (e.target === overlay) closeModal(); });
+      document.querySelectorAll('[data-prompt]').forEach(function(btn) {
+        btn.addEventListener('click', function() { questionInput.value = this.getAttribute('data-prompt'); });
+      });
+      sendBtn.addEventListener('click', function() {
+        var q = questionInput.value.trim();
+        if (q) {
+          responseText.textContent = 'You asked: "' + q + '" — In the full application, the AI would provide a clarification here. Use this tool to understand concepts, then write in your own words.';
+          responseBox.style.display = 'block';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

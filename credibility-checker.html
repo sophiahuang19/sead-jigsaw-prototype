@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Source Credibility Checker — SEAD Academic Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">SEAD <span>Academic Lab</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="home-group.html">Home Group</a></li>
+          <li><a href="expert-group.html">Expert Group</a></li>
+          <li><a href="credibility-checker.html">Credibility Checker</a></li>
+          <li><a href="reflection.html">Reflection</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Source Credibility Checker</h1>
+        <p class="text-muted mb-2">Paste a URL or describe a source to get quick guidance on authority, purpose, and reliability. Use this before citing in your work.</p>
+        <div class="card" style="max-width: 640px;">
+          <div class="form-group">
+            <label for="source-url">URL (optional)</label>
+            <input type="url" id="source-url" placeholder="https://…">
+          </div>
+          <div class="form-group">
+            <label for="source-description">Source title or description</label>
+            <input type="text" id="source-description" placeholder="e.g., Journal article on belonging, blog post from university…">
+          </div>
+          <button type="button" class="btn btn-primary" id="check-credibility">Check credibility</button>
+        </div>
+        <div id="credibility-result" class="card mt-2" style="max-width: 640px; display: none;">
+          <p id="result-context" class="text-muted" style="font-size: 0.9375rem; margin: 0 0 0.75rem;"></p>
+          <h3 class="card-title">Checklist for this source</h3>
+          <ul id="checklist-items" style="margin: 0 0 1rem; padding-left: 1.25rem;"></ul>
+          <div id="credibility-verdict" class="alert"></div>
+          <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 0;">Always verify with your instructor or librarian when unsure.</p>
+        </div>
+        <div class="card mt-2" style="max-width: 640px;">
+          <h3 class="card-title">What we look for</h3>
+          <ul style="margin: 0; padding-left: 1.25rem; color: var(--text-secondary);">
+            <li><strong>Authority</strong> — Who wrote it? Are they qualified?</li>
+            <li><strong>Purpose</strong> — Inform, persuade, sell, or entertain?</li>
+            <li><strong>Accuracy</strong> — Evidence, citations, date?</li>
+            <li><strong>Relevance</strong> — Does it match your topic and level?</li>
+          </ul>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <a href="home-group.html" class="btn btn-secondary">Back to Home Group</a>
+          <a href="expert-group.html" class="btn btn-ghost">Expert Group</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+  <script>
+    (function() {
+      var btn = document.getElementById('check-credibility');
+      var result = document.getElementById('credibility-result');
+      var resultContext = document.getElementById('result-context');
+      var checklist = document.getElementById('checklist-items');
+      var verdict = document.getElementById('credibility-verdict');
+      var urlInput = document.getElementById('source-url');
+      var descInput = document.getElementById('source-description');
+
+      function getDomain(url) {
+        try {
+          var u = new URL(url);
+          return (u.hostname || '').toLowerCase().replace(/^www\./, '');
+        } catch (e) { return ''; }
+      }
+
+      function detectSourceType(domain, desc) {
+        var d = (desc || '').toLowerCase();
+        if (domain) {
+          if (domain.endsWith('.edu')) return 'edu';
+          if (domain.endsWith('.gov')) return 'gov';
+          if (domain.indexOf('wikipedia') !== -1) return 'wikipedia';
+          if (/jstor|nature|sciencedirect|pubmed|ncbi|plos|springer|tandfonline|sagepub|oup\.com|academic\.oup|projectmuse|muse\.jhu|eric\.ed\.gov|scholar\.google/.test(domain) || d.indexOf('jstor') !== -1 || d.indexOf('journal') !== -1 || d.indexOf('peer-review') !== -1 || (d.indexOf('article') !== -1 && (d.indexOf('academic') !== -1 || d.indexOf('research') !== -1))) return 'journal';
+          if (/nytimes|bbc|reuters|apnews|theguardian|npr|pbs|washingtonpost|theatlantic|economist/.test(domain) || d.indexOf('news') !== -1 || d.indexOf('report') !== -1) return 'news';
+          if (d.indexOf('blog') !== -1 || d.indexOf('medium') !== -1 || domain.indexOf('medium.com') !== -1 || domain.indexOf('substack') !== -1) return 'blog';
+          if (domain.endsWith('.org')) return 'org';
+        }
+        if (d.indexOf('textbook') !== -1 || d.indexOf('book') !== -1) return 'book';
+        if (d.indexOf('video') !== -1 || d.indexOf('youtube') !== -1 || d.indexOf('ted') !== -1) return 'video';
+        return 'general';
+      }
+
+      var guidance = {
+        edu: {
+          context: 'University or college (.edu) source.',
+          items: [
+            'Authority: Is this from a specific department, research center, or course page? Course and student pages are useful but not the same as peer‑reviewed research.',
+            'Purpose: Is the page meant to teach, report research, or promote the institution? Check the “About” or site menu.',
+            'Accuracy: Look for dates, citations, and whether the content is attributed to named researchers or faculty.',
+            'Relevance: .edu doesn’t automatically mean “academic” — a student blog is different from a lab’s published work. Match the source type to your assignment.'
+          ],
+          verdict: '.edu sites vary widely: lab pages and research centers are often strong; course syllabi and student work are better as context than as primary scholarly sources. When in doubt, ask your instructor or librarian.'
+        },
+        gov: {
+          context: 'Government (.gov) source.',
+          items: [
+            'Authority: Which agency or office published it? (e.g., CDC, Census Bureau, NIH.) Prefer primary agencies over summaries on other .gov sites.',
+            'Purpose: Is it data, a report, policy, or outreach? Official statistics and reports are usually more reliable than promotional or political content.',
+            'Accuracy: Check publication or revision dates; government data and reports often note methodology and sources.',
+            'Relevance: Government sources are strong for policy, statistics, and official positions. Ensure the agency and level (federal, state, local) fit your topic.'
+          ],
+          verdict: '.gov sources are generally authoritative for official data and reports. Still check the specific agency, date, and whether you need a primary report vs. a summary.'
+        },
+        org: {
+          context: 'Organization (.org or similar) source.',
+          items: [
+            'Authority: Who runs the organization? Look for “About,” board members, and funding. Advocacy and membership groups have a point of view.',
+            'Purpose: Is the goal to inform, advocate, or fundraise? That can affect how findings are presented.',
+            'Accuracy: Do they cite studies, data, or other sources? Look for methodology and dates.',
+            'Relevance: Many .orgs produce useful reports and data, but they are not peer‑reviewed in the same way as academic journals. Match the source to your assignment.'
+          ],
+          verdict: 'Nonprofits and NGOs can be strong sources, but authority and purpose vary. Check who they are and whether they cite primary research or data.'
+        },
+        wikipedia: {
+          context: 'Wikipedia or a wiki-style source.',
+          items: [
+            'Authority: Wikipedia is written and edited by volunteers. Use the “Talk” and “History” tabs to see how stable and contested the article is.',
+            'Purpose: Wikipedia aims to summarize and cite other sources. It is a starting point, not a primary or peer‑reviewed source for academic citation.',
+            'Accuracy: Check the “References” and “Further reading” sections. Follow those links to evaluate the underlying sources.',
+            'Relevance: For academic work, cite the sources Wikipedia references (books, articles, .gov/.edu) rather than Wikipedia itself, unless your instructor allows it.'
+          ],
+          verdict: 'Use Wikipedia to get oriented and to find cited sources. For your bibliography, prefer the original articles, books, or reports linked in the references.'
+        },
+        journal: {
+          context: 'Journal or other scholarly publication.',
+          items: [
+            'Authority: Is the journal peer‑reviewed? Look for “peer reviewed” or “refereed” on the journal’s site. Check the authors’ affiliations.',
+            'Purpose: Scholarly articles usually report research or synthesize existing work. Editorials and book reviews are different from research articles.',
+            'Accuracy: Look for methods, data, and a reference list. Check publication date and whether the article has been retracted or corrected.',
+            'Relevance: Ensure the scope and discipline match your topic and that the article type (e.g., empirical study vs. review) fits your assignment.'
+          ],
+          verdict: 'Peer‑reviewed articles are strong sources. Confirm the article type (research vs. review/editorial) and that the journal is reputable in your field.'
+        },
+        news: {
+          context: 'News or current-events source.',
+          items: [
+            'Authority: What outlet is it? Established newsrooms often have editorial standards and fact-checking. Check the byline and whether the author covers this beat.',
+            'Purpose: News aims to inform quickly; editorials and opinion pieces argue a position. Distinguish news from opinion.',
+            'Accuracy: Look for named sources, links to reports or data, and publication/update dates. Breaking news may be revised as more information appears.',
+            'Relevance: News is good for current events and public discourse. For deep analysis or scholarly support, you may also need academic or primary sources.'
+          ],
+          verdict: 'News sources are useful for context and current events. For research-heavy assignments, pair them with scholarly or primary sources when appropriate.'
+        },
+        blog: {
+          context: 'Blog, personal, or informal publication.',
+          items: [
+            'Authority: Who is the author? Look for credentials, job title, or “About” page. Expertise in one area doesn’t guarantee it in another.',
+            'Purpose: Blogs often mix opinion, experience, and reporting. Check if the post is labeled as opinion, sponsored, or news.',
+            'Accuracy: Do they link to data, studies, or primary sources? Posts without citations are harder to verify.',
+            'Relevance: Blogs can add perspective or examples but are usually not sufficient as the main scholarly source. Use to complement peer‑reviewed or official sources.'
+          ],
+          verdict: 'Blogs are best as supplementary material. Rely on peer‑reviewed or authoritative primary sources for your main evidence; cite blogs only when appropriate and with a clear rationale.'
+        },
+        book: {
+          context: 'Book or textbook (from your description).',
+          items: [
+            'Authority: Who is the author? Publisher? Academic and university presses generally use peer review and editing; check edition and date.',
+            'Purpose: Is it a textbook, monograph, edited volume, or popular book? That affects how you use and cite it.',
+            'Accuracy: Look for footnotes, references, and methodology. Newer editions may update facts and citations.',
+            'Relevance: Ensure the book’s scope, level, and discipline match your assignment and that you’re using the right type (e.g., primary vs. secondary).'
+          ],
+          verdict: 'Books and textbooks can be strong sources. Prefer recent editions for fast-changing topics and check whether your instructor wants primary vs. secondary sources.'
+        },
+        video: {
+          context: 'Video or multimedia source.',
+          items: [
+            'Authority: Who created it? Channel, institution, or individual? Look for credentials or “About” information.',
+            'Purpose: Is it educational, documentary, opinion, or entertainment? That affects how you use it.',
+            'Accuracy: Does it cite sources, data, or experts? Check the description and any linked references. Dates matter for current topics.',
+            'Relevance: Video can support analysis or provide examples. Confirm your assignment allows non‑text sources and that the content matches your topic.'
+          ],
+          verdict: 'Video is useful when it’s from a credible creator and fits your assignment. Note timestamps and cite as your style guide recommends for multimedia.'
+        },
+        general: {
+          context: 'General web source (domain or type not specifically recognized).',
+          items: [
+            'Authority: Who published this? Look for an “About” page, author bio, or organization. Avoid anonymous or unverifiable authors when you need a strong source.',
+            'Purpose: Is the goal to inform, persuade, sell, or entertain? That shapes how to use and cite the source.',
+            'Accuracy: Look for evidence, citations, dates, and corrections. Be cautious with content that has no clear sourcing or date.',
+            'Relevance: Ensure the source type and depth match your assignment. When unsure, prefer .edu, .gov, or peer‑reviewed sources and ask your instructor or librarian.'
+          ],
+          verdict: 'For unfamiliar sites, focus on who published it and whether they cite evidence. When in doubt, ask your instructor or a librarian.'
+        }
+      };
+
+      btn.addEventListener('click', function() {
+        var url = urlInput.value.trim();
+        var desc = descInput.value.trim();
+        var domain = getDomain(url);
+        var sourceType = detectSourceType(domain, url + ' ' + desc);
+        var g = guidance[sourceType] || guidance.general;
+
+        var contextLine = '';
+        if (url) contextLine = 'Source: <strong>' + (url.length > 60 ? url.slice(0, 57) + '…' : url) + '</strong>';
+        if (desc) contextLine += (contextLine ? ' — ' : '') + (desc.length > 80 ? desc.slice(0, 77) + '…' : desc);
+        if (!contextLine) contextLine = 'No URL or description entered — using general guidance.';
+        resultContext.innerHTML = contextLine + '<br><span class="result-type">' + g.context + '</span>';
+
+        checklist.innerHTML = g.items.map(function(item) { return '<li>' + item + '</li>'; }).join('');
+        verdict.className = 'alert alert-info';
+        verdict.innerHTML = '<strong>Next step:</strong> ' + g.verdict;
+
+        result.style.display = 'block';
+      });
+    })();
+  </script>
+</body>
+</html>

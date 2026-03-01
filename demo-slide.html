@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEAD Academic Lab — Demo Slide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700&family=Source+Sans+3:wght@0,400;0,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f6f3;
+      --card: #ffffff;
+      --text: #2c2a28;
+      --muted: #5c5956;
+      --accent: #4a6b5c;
+      --accent-soft: #e8f0ed;
+      --border: #e2dfda;
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'Source Sans 3', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .slide {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(44, 42, 40, 0.1);
+      padding: 2.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slide h1 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      color: var(--text);
+    }
+    .slide .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 0 0 2rem;
+    }
+    .slide .accent { color: var(--accent); }
+    .demo-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .demo-step {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .demo-step .num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+    .demo-step .label { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+    .demo-step .desc { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+    .features { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: auto; }
+    .pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <h1>SEAD Academic Lab — <span class="accent">Demonstration</span></h1>
+    <p class="subtitle">Interactive prototype: jigsaw learning for first-generation students with responsible AI</p>
+    <div class="demo-flow">
+      <div class="demo-step">
+        <div class="num">1</div>
+        <div class="label">Homepage</div>
+        <div class="desc">Overview & how it works</div>
+      </div>
+      <div class="demo-step">
+        <div class="num">2</div>
+        <div class="label">Home Group</div>
+        <div class="desc">Members & summary board</div>
+      </div>
+      <div class="demo-step">
+        <div class="num">3</div>
+        <div class="label">Expert Group</div>
+        <div class="desc">Reading, questions, AI tool</div>
+      </div>
+      <div class="demo-step">
+        <div class="num">4</div>
+        <div class="label">Reflection</div>
+        <div class="desc">Belonging & confidence survey</div>
+      </div>
+    </div>
+    <p style="font-size: 0.95rem; color: var(--muted); margin: 0 0 0.75rem;">Key features</p>
+    <div class="features">
+      <span class="pill">AI Assistant (structured prompts + integrity)</span>
+      <span class="pill">Source Credibility Checker</span>
+      <span class="pill">Shared summary board</span>
+      <span class="pill">Responsive, academic design</span>
+    </div>
+  </div>
+</body>
+</html>
