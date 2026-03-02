@@ -13,6 +13,7 @@
 | **Expert Group Workspace** | **Assigned reading** (e.g. key concepts), **guiding questions** with a notes area, and an **Open AI Assistant** button that opens the clarification modal. |
 | **AI Assistant (modal)** | **Academic integrity** notice at the top; **structured prompts** (e.g. explain a term, rephrase in your own words); custom question box and “Ask AI”; prototype shows a placeholder response. |
 | **Source Credibility Checker** | User enters a **URL** and/or **description**; the tool **detects source type** (e.g. .edu, .gov, .org, JSTOR, Wikipedia, news, blog) and returns a **tailored checklist** (Authority, Purpose, Accuracy, Relevance) and **next-step verdict** for that type. |
+| **Group Essays** | Each group **uploads** their finished mini-essay; **visible to all groups**. **Peer-grade** other groups’ essays (1–5 rating + optional feedback); see average rating per essay. |
 | **Reflection** | **Belonging** and **confidence** survey (5-point scale) plus optional free text; submit shows a thank-you message. |
 
 ---

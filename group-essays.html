@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Essays — SEAD Academic Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    .essay-card { margin-bottom: 1.25rem; }
+    .essay-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .essay-card h4 { margin: 0 0 0.25rem; font-size: 1.0625rem; }
+    .essay-meta { font-size: 0.875rem; color: var(--text-muted); }
+    .essay-body { background: var(--bg-elevated); border-radius: var(--radius); padding: 1rem; margin: 0.5rem 0 0.75rem; font-size: 0.9375rem; line-height: 1.6; white-space: pre-wrap; max-height: 200px; overflow-y: auto; }
+    .essay-body.expanded { max-height: none; }
+    .essay-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    .peer-grades-summary { font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem; }
+    .peer-grades-summary strong { color: var(--accent-primary); }
+    .rating-stars { display: flex; gap: 0.25rem; margin: 0.5rem 0; }
+    .rating-stars button { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem 0.6rem; cursor: pointer; font-size: 1rem; }
+    .rating-stars button:hover, .rating-stars button.selected { background: var(--accent-soft); border-color: var(--accent-primary); color: var(--accent-primary); }
+  </style>
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">SEAD <span>Academic Lab</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="home-group.html">Home Group</a></li>
+          <li><a href="expert-group.html">Expert Group</a></li>
+          <li><a href="group-essays.html">Group Essays</a></li>
+          <li><a href="credibility-checker.html">Credibility Checker</a></li>
+          <li><a href="reflection.html">Reflection</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Group mini-essays</h1>
+        <p class="text-muted mb-2">Upload your group’s finished mini-essay so all groups can see it. Then peer-grade other groups’ essays using the rubric below.</p>
+
+        <div class="card mb-2">
+          <h2 class="card-title">Upload your group’s mini-essay</h2>
+          <p class="text-muted" style="margin-bottom: 1rem; font-size: 0.9375rem;">Submit once your group has finished. Everyone will see it in the list below.</p>
+          <form id="upload-form">
+            <div class="form-group">
+              <label for="essay-group">Your group name</label>
+              <input type="text" id="essay-group" placeholder="e.g. Science Group A" required>
+            </div>
+            <div class="form-group">
+              <label for="essay-title">Essay title</label>
+              <input type="text" id="essay-title" placeholder="e.g. How jigsaw learning supports first-gen students" required>
+            </div>
+            <div class="form-group">
+              <label for="essay-content">Essay (paste or type)</label>
+              <textarea id="essay-content" rows="8" placeholder="Paste or type your group’s mini-essay here…" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit essay</button>
+          </form>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 2rem;">Essays from all groups</h2>
+        <p class="text-muted mb-2">Read and peer-grade other groups’ essays. You can expand each essay to read the full text.</p>
+        <div id="essays-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="grade-modal" role="dialog" aria-modal="true" aria-labelledby="grade-modal-title" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="grade-modal-title">Peer-grade this essay</h3>
+        <button type="button" class="modal-close" id="close-grade-modal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="grade-essay-title" style="font-weight: 600; margin-bottom: 0.5rem;"></p>
+        <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">Rate 1–5 and add optional feedback. Be constructive.</p>
+        <div class="form-group">
+          <label>Rating (1 = needs work, 5 = strong)</label>
+          <div class="rating-stars" id="rating-stars">
+            <button type="button" data-value="1">1</button>
+            <button type="button" data-value="2">2</button>
+            <button type="button" data-value="3">3</button>
+            <button type="button" data-value="4">4</button>
+            <button type="button" data-value="5">5</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="grade-feedback">Feedback (optional)</label>
+          <textarea id="grade-feedback" rows="3" placeholder="What worked well? What could be improved?"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="grader-group">Your group name (for the record)</label>
+          <input type="text" id="grader-group" placeholder="e.g. Humanities Group B">
+        </div>
+        <button type="button" class="btn btn-primary" id="submit-grade">Submit grade</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function() {
+      var STORAGE_ESSAYS = 'sead_group_essays';
+      var STORAGE_GRADES = 'sead_peer_grades';
+
+      function getEssays() {
+        try {
+          var raw = localStorage.getItem(STORAGE_ESSAYS);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) { return []; }
+      }
+      function saveEssays(arr) {
+        try { localStorage.setItem(STORAGE_ESSAYS, JSON.stringify(arr)); } catch (e) {}
+      }
+      function getGrades() {
+        try {
+          var raw = localStorage.getItem(STORAGE_GRADES);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) { return []; }
+      }
+      function saveGrades(arr) {
+        try { localStorage.setItem(STORAGE_GRADES, JSON.stringify(arr)); } catch (e) {}
+      }
+
+      var essaysList = document.getElementById('essays-list');
+      var uploadForm = document.getElementById('upload-form');
+      var gradeModal = document.getElementById('grade-modal');
+      var closeGradeBtn = document.getElementById('close-grade-modal');
+      var gradeEssayTitle = document.getElementById('grade-essay-title');
+      var ratingStars = document.getElementById('rating-stars');
+      var gradeFeedback = document.getElementById('grade-feedback');
+      var graderGroup = document.getElementById('grader-group');
+      var submitGradeBtn = document.getElementById('submit-grade');
+
+      var currentEssayId = null;
+      var selectedRating = 0;
+
+      function renderEssays() {
+        var essays = getEssays();
+        var grades = getGrades();
+        if (essays.length === 0) {
+          essaysList.innerHTML = '<p class="text-muted">No essays uploaded yet. Be the first to submit your group’s mini-essay above.</p>';
+          return;
+        }
+        essaysList.innerHTML = essays.map(function(essay) {
+          var essayGrades = grades.filter(function(g) { return g.essayId === essay.id; });
+          var avg = essayGrades.length ? (essayGrades.reduce(function(s, g) { return s + g.rating; }, 0) / essayGrades.length).toFixed(1) : null;
+          var count = essayGrades.length;
+          var bodyId = 'essay-body-' + essay.id;
+          return '<div class="card essay-card" data-essay-id="' + essay.id + '">' +
+            '<div class="essay-card-header">' +
+              '<div><h4>' + escapeHtml(essay.title) + '</h4><span class="essay-meta">' + escapeHtml(essay.groupName) + ' · ' + formatDate(essay.timestamp) + '</span></div>' +
+              '<button type="button" class="btn btn-secondary btn-expand" data-body-id="' + bodyId + '">Expand</button>' +
+            '</div>' +
+            '<div class="essay-body" id="' + bodyId + '">' + escapeHtml(essay.content) + '</div>' +
+            (avg ? '<div class="peer-grades-summary"><strong>Peer average: ' + avg + '</strong> from ' + count + ' rating(s)</div>' : '') +
+            '<div class="essay-actions">' +
+              '<button type="button" class="btn btn-primary btn-grade" data-essay-id="' + essay.id + '">Grade this essay</button>' +
+            '</div></div>';
+        }).join('');
+
+        essaysList.querySelectorAll('.btn-expand').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var body = document.getElementById(btn.getAttribute('data-body-id'));
+            if (body) { body.classList.toggle('expanded'); btn.textContent = body.classList.contains('expanded') ? 'Collapse' : 'Expand'; }
+          });
+        });
+        essaysList.querySelectorAll('.btn-grade').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            currentEssayId = btn.getAttribute('data-essay-id');
+            var essays = getEssays();
+            var essay = essays.find(function(e) { return e.id === currentEssayId; });
+            if (essay) {
+              gradeEssayTitle.textContent = essay.title + ' — ' + essay.groupName;
+              selectedRating = 0;
+              ratingStars.querySelectorAll('button').forEach(function(b) { b.classList.remove('selected'); });
+              gradeFeedback.value = '';
+              graderGroup.value = '';
+              gradeModal.classList.add('is-open');
+              gradeModal.setAttribute('aria-hidden', 'false');
+            }
+          });
+        });
+      }
+
+      function escapeHtml(s) {
+        var div = document.createElement('div');
+        div.textContent = s;
+        return div.innerHTML;
+      }
+      function formatDate(ts) {
+        if (!ts) return '';
+        var d = new Date(ts);
+        return isNaN(d.getTime()) ? '' : d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      uploadForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var group = document.getElementById('essay-group').value.trim();
+        var title = document.getElementById('essay-title').value.trim();
+        var content = document.getElementById('essay-content').value.trim();
+        if (!group || !title || !content) return;
+        var essays = getEssays();
+        var newEssay = { id: 'e' + Date.now(), groupName: group, title: title, content: content, timestamp: Date.now() };
+        essays.push(newEssay);
+        saveEssays(essays);
+        document.getElementById('essay-title').value = '';
+        document.getElementById('essay-content').value = '';
+        renderEssays();
+      });
+
+      ratingStars.querySelectorAll('button').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          selectedRating = parseInt(btn.getAttribute('data-value'), 10);
+          ratingStars.querySelectorAll('button').forEach(function(b) { b.classList.toggle('selected', parseInt(b.getAttribute('data-value'), 10) === selectedRating); });
+        });
+      });
+
+      submitGradeBtn.addEventListener('click', function() {
+        if (!currentEssayId || selectedRating < 1) return;
+        var grades = getGrades();
+        grades.push({ essayId: currentEssayId, fromGroup: graderGroup.value.trim() || 'Anonymous', rating: selectedRating, feedback: gradeFeedback.value.trim(), timestamp: Date.now() });
+        saveGrades(grades);
+        gradeModal.classList.remove('is-open');
+        gradeModal.setAttribute('aria-hidden', 'true');
+        renderEssays();
+      });
+
+      closeGradeBtn.addEventListener('click', function() {
+        gradeModal.classList.remove('is-open');
+        gradeModal.setAttribute('aria-hidden', 'true');
+      });
+      gradeModal.addEventListener('click', function(e) { if (e.target === gradeModal) { gradeModal.classList.remove('is-open'); gradeModal.setAttribute('aria-hidden', 'true'); } });
+
+      renderEssays();
+    })();
+  </script>
+</body>
+</html>
